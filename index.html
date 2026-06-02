@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplikasi enkripsi dan dekripsi menggunakan algoritma kriptografi kustom SF-15.">
+    <title>Kriptografi SF-15</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="kontainer">
+        <h1>SF-15 Cryptography</h1>
+        <p class="deskripsi">Kriptografi kustom dengan pergeseran karakter dan pembalikan teks</p>
+
+        <section class="grup-input">
+            <label for="teksInput">Input Teks</label>
+            <textarea id="teksInput" placeholder="Masukkan teks di sini..."></textarea>
+        </section>
+
+        <section class="grup-tombol">
+            <button id="tombolEnkripsi" class="tombol tombol-primer">Enkripsi</button>
+            <button id="tombolDekripsi" class="tombol tombol-sekunder">Dekripsi</button>
+        </section>
+
+        <section class="grup-input">
+            <label for="teksOutput">Hasil</label>
+            <textarea id="teksOutput" placeholder="Hasil akan muncul di sini..." readonly></textarea>
+        </section>
+
+        <section class="opsi-tambahan">
+            <button id="tombolSalin" class="tombol-kecil">Salin Hasil</button>
+            <button id="tombolReset" class="tombol-kecil">Reset</button>
+        </section>
+
+        <footer class="footer">
+            <p>SF-15 &copy; 2026</p>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
