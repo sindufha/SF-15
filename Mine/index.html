@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VelocePay - Platform Topup Game Termurah, Tercepat, dan Terpercaya di Indonesia. Dapatkan Diamonds, Genesis Crystals, UC, dan voucher game dengan harga terbaik.">
+    <meta name="keywords" content="topup game, diamonds ml, murah, voucher game, qris, gopay, shopeepay, dana, velocepay">
+    <meta name="author" content="VelocePay Team">
+    <title>VelocePay - Topup Game Termurah & Tercepat</title>
+    
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Header Navbar -->
+    <header>
+        <div class="container">
+            <div class="nav-wrapper glass-panel">
+                <a href="#" class="logo-link">
+                    <img src="assets/brand_logo.png" alt="VelocePay Logo" class="logo-img">
+                    <span class="logo-text">Veloce<span class="logo-span">Pay</span></span>
+                </a>
+                
+                <nav id="navbar">
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-target="home">Home</a></li>
+                        <li><a href="#games-section" class="nav-link" data-target="games">Semua Game</a></li>
+                        <li><a href="#promos-section" class="nav-link" data-target="promos">Promo Aktif</a></li>
+                        <li><a href="#" class="nav-link" id="nav-check-trx">Cek Transaksi</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="nav-actions">
+                    <!-- Light/Dark Mode Switcher -->
+                    <button class="btn-theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                        </svg>
+                        <svg class="moon-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                        </svg>
+                    </button>
+                    
+                    <!-- Login Button -->
+                    <button class="btn-login" id="btn-login-trigger">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+                        <span>Masuk</span>
+                    </button>
+                    
+                    <!-- Profile Card (Hidden by default) -->
+                    <div class="user-profile" id="user-profile-widget" style="display: none;">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop" alt="User Avatar" class="user-avatar" id="widget-avatar">
+                        <span class="user-name" id="widget-username">Gamer Pro</span>
+                    </div>
+                </div>
+                
+                <!-- Mobile Hamburger Menu Button -->
+                <div class="hamburger" id="hamburger-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- ================= HOME PAGE CONTENT ================= -->
+        <div id="home-view">
+            
+            <!-- Hero Promo Slider Carousel -->
+            <section class="hero-promo-section">
+                <div class="carousel-container">
+                    <div class="carousel-track" id="carousel-track">
+                        <!-- Slide 1 -->
+                        <div class="carousel-slide">
+                            <img src="assets/promo_banner.png" alt="Flash Sale Topup Game" class="carousel-img">
+                            <div class="carousel-overlay">
+                                <h1 class="carousel-title">FLASH SALE: Hemat Hingga 30%</h1>
+                                <p class="carousel-desc">Topup Diamonds Mobile Legends & UC PUBG Mobile termurah sepanjang pekan ini. Waktu terbatas!</p>
+                                <button class="carousel-btn" onclick="scrollToSection('games-section')">Topup Sekarang</button>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="carousel-slide">
+                            <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=1280&auto=format&fit=crop" alt="Genshin Impact crystals promo" class="carousel-img">
+                            <div class="carousel-overlay">
+                                <h2 class="carousel-title">Genshin Impact Special Bonus</h2>
+                                <p class="carousel-desc">Dapatkan bonus 10% Genesis Crystals untuk setiap pembelian di atas 980 Crystals menggunakan QRIS.</p>
+                                <button class="carousel-btn" onclick="scrollToSection('games-section')">Dapatkan Bonus</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nav Arrows -->
+                    <button class="carousel-nav prev" id="carousel-prev">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    <button class="carousel-nav next" id="carousel-next">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                    
+                    <!-- Dots -->
+                    <div class="carousel-dots" id="carousel-dots">
+                        <div class="carousel-dot active" data-slide="0"></div>
+                        <div class="carousel-dot" data-slide="1"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Promo List Cards Section -->
+            <section id="promos-section" class="hero-promo-section">
+                <div class="section-title-wrap" style="margin-bottom: 24px;">
+                    <h2>Promo Spesial Bulan Ini</h2>
+                    <p>Salin kode promo berikut untuk menikmati potongan harga langsung saat checkout.</p>
+                </div>
+                
+                <div class="promo-ribbon-grid">
+                    <!-- Promo 1 -->
+                    <div class="promo-card glass-panel" onclick="copyPromoCode('VELOCE30')">
+                        <div class="promo-icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2" ry="2"></rect><path d="M12 2v9M21 11H3M12 2a4 4 0 0 1-4 4H4M12 2a4 4 0 0 0 4 4h4"></path></svg>
+                        </div>
+                        <div>
+                            <span class="promo-badge">Potongan Rp 15.000</span>
+                            <h3 class="promo-title">Diskon Pengguna Baru</h3>
+                            <div class="promo-code-wrap">
+                                Kode: <span class="promo-code">VELOCE30</span>
+                                <svg class="btn-copy-code" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Promo 2 -->
+                    <div class="promo-card glass-panel" onclick="copyPromoCode('MLBBWEEKEND')">
+                        <div class="promo-icon-box" style="background-color: var(--accent-light); color: var(--accent);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        </div>
+                        <div>
+                            <span class="promo-badge" style="background-color: var(--primary-light); color: var(--primary-dark);">Diskon 10%</span>
+                            <h3 class="promo-title">Spesial Diamond MLBB</h3>
+                            <div class="promo-code-wrap">
+                                Kode: <span class="promo-code">MLBBWEEKEND</span>
+                                <svg class="btn-copy-code" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Game Grid Filter list -->
+            <section id="games-section">
+                <div class="filter-section">
+                    <div class="section-title-wrap">
+                        <h2>Topup Game Favorit Anda</h2>
+                        <p>Proses kilat 1 detik, aman dan terpercaya 24 jam non-stop.</p>
+                    </div>
+                    
+                    <div class="filter-controls">
+                        <!-- Search input box -->
+                        <div class="search-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="text" id="game-search" placeholder="Cari game favorit...">
+                        </div>
+                        
+                        <!-- Categories -->
+                        <div class="tab-filter" id="category-filter">
+                            <button class="tab-btn active" data-category="all">Semua</button>
+                            <button class="tab-btn" data-category="mobile">Mobile</button>
+                            <button class="tab-btn" data-category="pc">PC / Console</button>
+                            <button class="tab-btn" data-category="voucher">Voucher</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game Card Container -->
+                <div class="game-grid" id="game-cards-container">
+                    <!-- Cards will be dynamically generated by JS -->
+                </div>
+            </section>
+        </div>
+        
+        <!-- ================= DYNAMIC DETAILED CHECKOUT SCREEN ================= -->
+        <div id="checkout-view" class="checkout-view">
+            <div class="back-to-home" id="btn-back-home">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span>Kembali ke Beranda</span>
+            </div>
+            
+            <div class="checkout-grid">
+                
+                <!-- Left Column: Game Profile Details -->
+                <div class="checkout-game-card glass-panel" id="checkout-game-profile">
+                    <!-- Rendered by JS -->
+                </div>
+                
+                <!-- Right Column: Interactive Purchase Steps -->
+                <div class="checkout-steps-wrapper">
+                    
+                    <!-- Step 1: Input Game account credentials -->
+                    <div class="step-card glass-panel">
+                        <div class="step-header">
+                            <div class="step-num">1</div>
+                            <h3>Masukkan Informasi Akun</h3>
+                        </div>
+                        <div class="input-grid-game" id="fields-container">
+                            <!-- Dynamically loaded by JS depending on game -->
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Package Selection -->
+                    <div class="step-card glass-panel" id="step-packages-container">
+                        <div class="step-header">
+                            <div class="step-num">2</div>
+                            <h3>Pilih Nominal Topup</h3>
+                        </div>
+                        <div class="packages-grid" id="packages-grid">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Payment Method Selection -->
+                    <div class="step-card glass-panel" id="step-payment-container">
+                        <div class="step-header">
+                            <div class="step-num">3</div>
+                            <h3>Pilih Metode Pembayaran</h3>
+                        </div>
+                        
+                        <div class="payment-group-container">
+                            <div class="payment-group-header">E-Wallet (Konfirmasi Otomatis)</div>
+                            <div class="payment-grid" id="ewallet-grid">
+                                <!-- Rendered by JS -->
+                            </div>
+                            
+                            <div class="payment-group-header" style="margin-top: 12px;">Virtual Account Bank Transfer</div>
+                            <div class="payment-grid" id="va-grid">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Promo code apply widget -->
+                    <div class="step-card glass-panel" style="padding: 24px;">
+                        <div class="form-group">
+                            <label for="promo-input">Punya Kode Promo? (Opsional)</label>
+                            <div style="display: flex; gap: 12px; margin-top: 8px;">
+                                <input type="text" id="promo-input" class="input-style" placeholder="Contoh: VELOCE30" style="flex: 1; text-transform: uppercase;">
+                                <button class="btn-login" id="btn-apply-promo" style="padding: 12px 24px;">Gunakan</button>
+                            </div>
+                            <span id="promo-status" style="font-size: 0.8rem; font-weight: 600; display: none; margin-top: 6px;"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Checkout Actions -->
+                    <div class="checkout-actions-card glass-panel">
+                        <div class="checkout-summary-info">
+                            <span class="checkout-summary-label">Total Pembayaran</span>
+                            <span class="checkout-summary-price" id="checkout-total-price">Rp -</span>
+                        </div>
+                        <button class="btn-execute-checkout" id="btn-submit-order">Bayar Sekarang</button>
+                    </div>
+                    
+                </div>
+                
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ================= LOGIN / REGISTER MODAL ================= -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="btn-close-auth">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-target="form-login">Masuk</div>
+                <div class="auth-tab" data-target="form-register">Daftar</div>
+            </div>
+            
+            <div class="auth-form-wrap">
+                <!-- Form Login -->
+                <form id="form-login" class="auth-form active">
+                    <div class="form-group">
+                        <label for="login-email">Email / Nomor HP</label>
+                        <input type="email" id="login-email" class="input-style" required placeholder="gamer@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-pass">Password</label>
+                        <input type="password" id="login-pass" class="input-style" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-login" style="justify-content: center; padding: 14px;">Masuk Ke Akun</button>
+                </form>
+                
+                <!-- Form Register -->
+                <form id="form-register" class="auth-form">
+                    <div class="form-group">
+                        <label for="reg-name">Nama Lengkap</label>
+                        <input type="text" id="reg-name" class="input-style" required placeholder="Pro Gamer">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" class="input-style" required placeholder="gamer@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-pass">Password Baru</label>
+                        <input type="password" id="reg-pass" class="input-style" required placeholder="Min. 8 Karakter">
+                    </div>
+                    <button type="submit" class="btn-login" style="justify-content: center; padding: 14px;">Daftar Akun Baru</button>
+                </form>
+                
+                <div class="social-login-wrap">
+                    <div class="social-login-text">atau masuk dengan</div>
+                    <button class="social-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
+                        <span>Google Account</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TRANSACTION CHECK / DETAILS MODAL ================= -->
+    <div class="modal-overlay" id="trx-check-modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <button class="modal-close" id="btn-close-trx-check">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div style="padding: 32px;">
+                <h3 style="font-size: 1.4rem; margin-bottom: 8px;">Cek Riwayat Transaksi</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px;">Masukkan ID Transaksi Anda untuk melihat rincian status pembelian.</p>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="trx-id-input">ID Transaksi</label>
+                    <input type="text" id="trx-id-input" class="input-style" placeholder="Contoh: VP-9281729">
+                </div>
+                <button class="btn-login" id="btn-find-trx" style="width: 100%; justify-content: center; padding: 14px;">Lacak Transaksi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAYMENT DETAILS WINDOW TICKET MODAL ================= -->
+    <div class="modal-overlay" id="payment-window-modal">
+        <div class="modal-content payment-modal">
+            <button class="modal-close" id="btn-close-payment-window">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            
+            <div class="ticket-wrapper">
+                <div class="ticket-header">
+                    <div class="ticket-brand">INVOICE PEMBELIAN</div>
+                    <div class="ticket-status pending" id="ticket-status-badge">
+                        <svg class="status-icon-pending" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <span id="ticket-status-text">Menunggu Pembayaran</span>
+                    </div>
+                </div>
+                
+                <div class="ticket-grid">
+                    <div class="ticket-item">
+                        <span class="ticket-label">ID Transaksi</span>
+                        <span class="ticket-val" id="ticket-trx-id">VP-1029381</span>
+                    </div>
+                    <div class="ticket-item">
+                        <span class="ticket-label">Game</span>
+                        <span class="ticket-val" id="ticket-game-name">Mobile Legends</span>
+                    </div>
+                    <div class="ticket-item">
+                        <span class="ticket-label">ID Akun</span>
+                        <span class="ticket-val" id="ticket-account-id">82738918 (2039)</span>
+                    </div>
+                    <div class="ticket-item">
+                        <span class="ticket-label">Nominal Item</span>
+                        <span class="ticket-val" id="ticket-item-val">86 Diamonds</span>
+                    </div>
+                    <div class="ticket-item full-width">
+                        <span class="ticket-label">Metode Pembayaran</span>
+                        <span class="ticket-val" id="ticket-payment-method">QRIS E-Wallet</span>
+                    </div>
+                </div>
+                
+                <div class="payment-instruction-box" id="payment-instructions-area">
+                    <!-- Loaded depending on payment type -->
+                </div>
+                
+                <div class="ticket-total">
+                    <span class="ticket-total-label">Total Pembayaran</span>
+                    <span class="ticket-total-val" id="ticket-total-price">Rp 23.400</span>
+                </div>
+                
+                <div class="timer-box" id="payment-timer-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <span>Lakukan pembayaran dalam <span class="timer-countdown" id="payment-countdown-timer">29:59</span></span>
+                </div>
+                
+                <!-- Mock Simulator Action -->
+                <button class="btn-simulate-success" id="btn-simulate-pay">Simulasikan Pembayaran Sukses</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand-col">
+                    <a href="#" class="logo-link">
+                        <img src="assets/brand_logo.png" alt="VelocePay Logo" class="logo-img">
+                        <span class="logo-text">Veloce<span class="logo-span">Pay</span></span>
+                    </a>
+                    <p>Penyedia layanan topup game instan otomatis tercepat dan termurah se-Indonesia yang aktif 24 jam penuh.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Peta Situs</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="scrollToSection('home-view')">Beranda</a></li>
+                        <li><a href="#games-section">Game Populer</a></li>
+                        <li><a href="#promos-section">Promo Terbaru</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Dukungan Pelanggan</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Hubungi Kami</a></li>
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hubungi Kami</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:support@velocepay.com">support@velocepay.com</a></li>
+                        <li><a href="#">WhatsApp: +62 812-3456-7890</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <span class="copyright">&copy; 2026 VelocePay. Hak Cipta Dilindungi. Built with premium styling.</span>
+                <div class="payment-partners">
+                    <!-- Standard text descriptions representing brands (as official brand logos can be styled text instead of broken image links) -->
+                    <span style="font-weight: 800; color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1px;">QRIS</span>
+                    <span style="font-weight: 800; color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1px;">SHOPEEPAY</span>
+                    <span style="font-weight: 800; color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1px;">DANA</span>
+                    <span style="font-weight: 800; color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1px;">OVO</span>
+                    <span style="font-weight: 800; color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1px;">LINKAJA</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App Logic Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
