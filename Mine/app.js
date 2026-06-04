@@ -12,6 +12,7 @@ const GAMES = [
   {
     id: 'blox-fruits',
     name: 'Blox Fruits',
+    placeId: 2753915549,
     genre: 'Adventure',
     banner: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop',
     icon:   'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=128&auto=format&fit=crop',
@@ -52,6 +53,7 @@ const GAMES = [
   {
     id: 'brookhaven',
     name: 'Brookhaven 🏡RP',
+    placeId: 4924142398,
     genre: 'Roleplay',
     banner: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop',
     icon:   'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=128&auto=format&fit=crop',
@@ -82,6 +84,7 @@ const GAMES = [
   {
     id: 'adopt-me',
     name: 'Adopt Me!',
+    placeId: 920587237,
     genre: 'Simulator',
     banner: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=800&auto=format&fit=crop',
     icon:   'https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=128&auto=format&fit=crop',
@@ -112,6 +115,7 @@ const GAMES = [
   {
     id: 'pet-sim',
     name: 'Pet Simulator X',
+    placeId: 6284583030,
     genre: 'Simulator',
     banner: 'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?q=80&w=800&auto=format&fit=crop',
     icon:   'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?q=80&w=128&auto=format&fit=crop',
@@ -142,6 +146,7 @@ const GAMES = [
   {
     id: 'murder-mystery',
     name: 'Murder Mystery 2',
+    placeId: 142823291,
     genre: 'Horror',
     banner: 'https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=800&auto=format&fit=crop',
     icon:   'https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=128&auto=format&fit=crop',
@@ -172,6 +177,7 @@ const GAMES = [
   {
     id: 'arsenal',
     name: 'Arsenal',
+    placeId: 286090429,
     genre: 'FPS',
     banner: 'https://images.unsplash.com/photo-1556438064-2d7646166914?q=80&w=800&auto=format&fit=crop',
     icon:   'https://images.unsplash.com/photo-1556438064-2d7646166914?q=80&w=128&auto=format&fit=crop',
@@ -235,11 +241,135 @@ const state = {
   searchQuery: '',
   drawerGameId: null,
   cartOpen: false,
+  robloxData: {},
+  robloxLoading: {},
 };
 
 // ══════════════════════════════════════════════════
 //  HELPERS
 // ══════════════════════════════════════════════════
+
+// ══════════════════════════════════════════════════
+//  ROBLOX API CACHING CLIENT
+// ══════════════════════════════════════════════════
+
+const ROBLOX_CACHE_KEY = 'rs_roblox_cache';
+const CACHE_TTL = 24 * 60 * 60 * 1000; // 24 hours
+
+function getRobloxCache() {
+  try {
+    const cached = localStorage.getItem(ROBLOX_CACHE_KEY);
+    return cached ? JSON.parse(cached) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveRobloxCache(cache) {
+  try {
+    localStorage.setItem(ROBLOX_CACHE_KEY, JSON.stringify(cache));
+  } catch (e) {}
+}
+
+async function fetchRobloxData(placeId) {
+  const cache = getRobloxCache();
+  const cachedEntry = cache[placeId];
+  const now = Date.now();
+
+  if (cachedEntry && (now - cachedEntry.timestamp < CACHE_TTL)) {
+    return cachedEntry.data;
+  }
+
+  try {
+    // 1. Convert Place ID to Universe ID
+    const universeRes = await fetch(`https://apis.roproxy.com/universes/v1/places/${placeId}/universe`);
+    if (!universeRes.ok) throw new Error(`Failed to fetch universe: ${universeRes.status}`);
+    const universeData = await universeRes.json();
+    const universeId = universeData.universeId;
+    if (!universeId) throw new Error('No universeId in response');
+
+    // 2. Fetch game name, icon, and banner in parallel
+    const [detailsRes, iconRes, bannerRes] = await Promise.all([
+      fetch(`https://games.roproxy.com/v1/games?universeIds=${universeId}`),
+      fetch(`https://thumbnails.roproxy.com/v1/games/icons?universeIds=${universeId}&size=512x512&format=Png&isCircular=false`),
+      fetch(`https://thumbnails.roproxy.com/v1/games/multiget/thumbnails?universeIds=${universeId}&size=768x432&format=Png`)
+    ]);
+
+    if (!detailsRes.ok || !iconRes.ok || !bannerRes.ok) {
+      throw new Error('Failed to fetch one or more Roblox details');
+    }
+
+    const [detailsData, iconData, bannerData] = await Promise.all([
+      detailsRes.json(),
+      iconRes.json(),
+      bannerRes.json()
+    ]);
+
+    const details = detailsData.data && detailsData.data[0];
+    const iconObj = iconData.data && iconData.data[0];
+    const bannerObj = bannerData.data && bannerData.data[0];
+
+    if (!details) throw new Error('No details found for universe');
+
+    const name = details.name;
+    const icon = (iconObj && iconObj.state === 'Completed') ? iconObj.imageUrl : null;
+    
+    let banner = null;
+    if (bannerObj && bannerObj.thumbnails && bannerObj.thumbnails[0] && bannerObj.thumbnails[0].state === 'Completed') {
+      banner = bannerObj.thumbnails[0].imageUrl;
+    }
+
+    const data = { name, icon, banner, universeId };
+
+    // Save to cache
+    cache[placeId] = { timestamp: now, data };
+    saveRobloxCache(cache);
+
+    return data;
+  } catch (error) {
+    console.error(`Roblox API integration error for Place ${placeId}:`, error);
+    return null;
+  }
+}
+
+async function loadRobloxData() {
+  // Pre-initialize loading states
+  GAMES.forEach(game => {
+    if (game.placeId) {
+      state.robloxLoading[game.id] = true;
+    }
+  });
+  renderGamesGrid();
+
+  const promises = GAMES.map(async (game) => {
+    if (!game.placeId) return;
+
+    const data = await fetchRobloxData(game.placeId);
+    if (data) {
+      state.robloxData[game.id] = data;
+    }
+    state.robloxLoading[game.id] = false;
+
+    // Rerender games grid for this game
+    renderGamesGrid();
+
+    // Update featured banner title if Blox Fruits resolves
+    if (game.id === 'blox-fruits' && data) {
+      const featTitle = document.querySelector('.featured-title');
+      if (featTitle) {
+        featTitle.textContent = `${data.name} Auto Farm — v4.2 Updated`;
+      }
+    }
+
+    // If the drawer is currently open for this game, refresh the drawer
+    if (state.drawerGameId === game.id) {
+      const activeGame = GAMES.find(g => g.id === state.drawerGameId);
+      if (activeGame) updateDrawerContent(activeGame);
+    }
+  });
+
+  await Promise.all(promises);
+}
 
 function fmt(price) {
   return price === 0 ? 'Free' : `$${price.toFixed(2)}`;
@@ -318,7 +448,11 @@ function addToCart(game, script) {
     toast('Already in cart', 'info');
     return;
   }
-  state.cart.push({ id: script.id, name: script.name, game: game.name, price: script.price, icon: game.icon });
+  const rData = state.robloxData[game.id];
+  const displayName = rData ? rData.name : game.name;
+  const displayIcon = rData ? rData.icon : game.icon;
+
+  state.cart.push({ id: script.id, name: script.name, game: displayName, price: script.price, icon: displayIcon });
   saveCart();
   renderCart();
   toast(`Added "${script.name}" to cart`, 'success');
@@ -445,21 +579,53 @@ function renderGamesGrid() {
     ).join('');
 
     const hotScript = g.scripts.find(s => s.badge === 'hot');
+    
+    const rData = state.robloxData[g.id];
+    const isLoading = state.robloxLoading[g.id];
+
+    if (isLoading) {
+      return `
+      <div class="game-card loading" data-game-id="${g.id}" role="button" tabindex="0"
+           aria-label="Loading ${g.name}..."
+           style="animation-delay:${i * 60}ms">
+        <div class="game-card-banner skeleton">
+          <div class="game-card-banner-overlay"></div>
+          <div class="game-card-icon skeleton"></div>
+        </div>
+        <div class="game-card-body">
+          <div class="game-card-top" style="margin-bottom: 12px;">
+            <div class="skeleton" style="height: 20px; width: 60%; border-radius: 4px;"></div>
+          </div>
+          <div class="skeleton" style="height: 14px; width: 40%; border-radius: 4px; margin-bottom: 16px;"></div>
+          <div class="game-key-badges">
+            <div class="skeleton" style="height: 22px; width: 70px; border-radius: 50px;"></div>
+          </div>
+          <div class="game-card-footer">
+            <div class="skeleton" style="height: 14px; width: 80px; border-radius: 4px;"></div>
+            <div class="skeleton" style="height: 32px; width: 90px; border-radius: 8px;"></div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    const displayName = rData ? rData.name : g.name;
+    const displayBanner = rData ? rData.banner : g.banner;
+    const displayIcon = rData ? rData.icon : g.icon;
 
     return `
     <div class="game-card" data-game-id="${g.id}" role="button" tabindex="0"
-         aria-label="View scripts for ${g.name}"
+         aria-label="View scripts for ${displayName}"
          style="animation-delay:${i * 60}ms">
       <div class="game-card-banner">
-        <img src="${g.banner}" alt="${g.name}" loading="lazy">
+        <img src="${displayBanner}" alt="${displayName}" loading="lazy" style="transition: opacity 0.3s ease;">
         <div class="game-card-banner-overlay"></div>
         <div class="game-card-icon">
-          <img src="${g.icon}" alt="${g.name} icon" loading="lazy">
+          <img src="${displayIcon}" alt="${displayName} icon" loading="lazy" style="transition: opacity 0.3s ease;">
         </div>
       </div>
       <div class="game-card-body">
         <div class="game-card-top">
-          <div class="game-name">${g.name}</div>
+          <div class="game-name">${displayName}</div>
           ${hotScript ? badgeHTML('hot') : ''}
         </div>
         <div class="game-meta">${g.genre} · ${g.scripts.length} script${g.scripts.length !== 1 ? 's' : ''}</div>
@@ -491,18 +657,48 @@ function openDrawer(gameId) {
   if (!game) return;
   state.drawerGameId = gameId;
 
-  // Populate banner + header
-  document.getElementById('drawer-banner-img').src = game.banner;
-  document.getElementById('drawer-banner-img').alt = game.name;
-  document.getElementById('drawer-icon-img').src   = game.icon;
-  document.getElementById('drawer-icon-img').alt   = game.name;
-  document.getElementById('drawer-title').textContent    = game.name;
-  document.getElementById('drawer-subtitle').textContent = `${game.scripts.length} script${game.scripts.length !== 1 ? 's' : ''} available`;
-
+  updateDrawerContent(game);
   renderDrawerScripts(game);
 
   document.getElementById('script-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+}
+
+function updateDrawerContent(game) {
+  const rData = state.robloxData[game.id];
+  const isLoading = state.robloxLoading[game.id];
+
+  const displayName = rData ? rData.name : game.name;
+  const displayBanner = rData ? rData.banner : game.banner;
+  const displayIcon = rData ? rData.icon : game.icon;
+
+  const bannerImg = document.getElementById('drawer-banner-img');
+  const iconImg = document.getElementById('drawer-icon-img');
+  const bannerContainer = document.querySelector('.drawer-banner');
+  const iconContainer = document.querySelector('.drawer-game-icon');
+  const titleEl = document.getElementById('drawer-title');
+
+  if (isLoading) {
+    bannerContainer.classList.add('skeleton');
+    bannerImg.style.opacity = '0';
+    iconContainer.classList.add('skeleton');
+    iconImg.style.opacity = '0';
+    titleEl.innerHTML = `<span class="skeleton" style="display:inline-block; height: 1.8rem; width: 220px; border-radius: 6px;"></span>`;
+  } else {
+    bannerContainer.classList.remove('skeleton');
+    bannerImg.src = displayBanner;
+    bannerImg.alt = displayName;
+    bannerImg.style.opacity = '1';
+    
+    iconContainer.classList.remove('skeleton');
+    iconImg.src = displayIcon;
+    iconImg.alt = displayName;
+    iconImg.style.opacity = '1';
+    
+    titleEl.textContent = displayName;
+  }
+
+  document.getElementById('drawer-subtitle').textContent = `${game.scripts.length} script${game.scripts.length !== 1 ? 's' : ''} available`;
 }
 
 function renderDrawerScripts(game) {
@@ -772,4 +968,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderFAQ();
   initFeatureCards();
   initScrollSpy();
+
+  // Load Roblox Data
+  loadRobloxData();
 });
